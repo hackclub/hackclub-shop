@@ -1,20 +1,10 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import HeroSplit from "./components/HeroSplit";
 import HCFooter from "./components/HCFooter";
 import WaveDivider from "./components/WaveDivider";
 
-/**
- * Parent-facing storefront landing, built in the Hack Club design language:
- * a bold Phantom Sans headline with "Hack Clubber." in brand red, a faint
- * red blueprint-doodle background that brightens around the cursor, and a
- * full-bleed marquee of real Hack Clubber photos. Copy is parent-first
- * (pride → cause → FAQ).
- *
- * Assets (fonts, doodle bg, photos) are self-hosted under /public, pulled from
- * hackclub/site so the storefront doesn't depend on their deploy at runtime.
- */
+/** Parent-facing storefront homepage: hero → red band → FAQ. */
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
@@ -77,162 +67,63 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
-// "Change the life of a teenager" section: hidden for now. Set to true to show it again.
-const SHOW_LIFE_CHANGES = false;
-
-// "Change the life of a teenager" cards. Set `photo` to fill a slot.
-const LIFE_CHANGES: { title: string; body: string; photo: string | null; photoAlt: string; tint: string; badge: string }[] = [
+// Red-band causes, shown side by side. `photo: null` shows a placeholder.
+const LIFE_CHANGES: { title: string; body: string; photo: string | null; photoAlt: string }[] = [
   {
     title: "Prizes and grants",
     body: "Rewards and small grants that help teens finish what they start and ship it.",
-    photo: null,
-    photoAlt: "",
-    tint: "bg-hackclub-red/10",
-    badge: "bg-hackclub-red",
+    photo: "/images/prizes.webp",
+    photoAlt: "Four Hack Club teens holding up a circuit board they built at Fallout",
   },
   {
     title: "Travel stipends",
     body: "Help getting to hackathons and events, so distance isn't what keeps a teen from their community.",
-    photo: null,
-    photoAlt: "",
-    tint: "bg-hackclub-orange/15",
-    badge: "bg-hackclub-orange",
+    photo: "/images/hackathon.webp",
+    photoAlt: "Large group of Hack Club teens posing outside at a hackathon",
   },
   {
     title: "Teen gap year engineers",
     body: "Backing teens who take a year to build full-time, so money isn't the reason they stop.",
-    photo: null,
-    photoAlt: "",
-    tint: "bg-hackclub-blue/10",
-    badge: "bg-hackclub-blue",
+    photo: "/images/gap-year.webp",
+    photoAlt: "Group of Hack Club teens on a pier by a lake",
   },
 ];
 
 const MainPage = () => {
   return (
     <div className="min-h-screen bg-white font-sans">
-      {/* ── HERO: words left, vertical photo marquee right ──────────────── */}
+      {/* ── HERO ── */}
       <HeroSplit />
 
-      {/* ── CHANGE THE LIFE OF A TEENAGER ────────── ──────────────────── */}
-      {/* Cream continues from the hero into a white panel of three causes. To add a photo, set `photo` to a
-          path under /public (e.g. "/images/hc/photo2.webp"); null shows the
-          tinted placeholder. */}
-      {SHOW_LIFE_CHANGES && (
-      <section className="bg-hackclub-cream pb-20 sm:pb-28">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="bg-white rounded-[28px] p-6 sm:p-10 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.04]">
-            <h2 className="font-sans font-black text-hackclub-dark uppercase tracking-[0.06em] leading-tight mb-8 text-[clamp(24px,3.6vw,36px)]">
-              Change the life of a teenager
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
-              {LIFE_CHANGES.map((c, i) => (
-                <div key={c.title}>
-                  <div className={`relative aspect-[6/5] rounded-2xl overflow-hidden ${c.photo ? "" : `${c.tint} border-2 border-dashed border-black/10 grid place-items-center`}`}>
-                    {c.photo ? (
-                      <Image src={c.photo} alt={c.photoAlt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 320px" />
-                    ) : (
-                      <div className="flex flex-col items-center gap-1.5 text-hackclub-muted">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-6 h-6">
-                          <rect x="3" y="4" width="18" height="16" rx="2" />
-                          <circle cx="9" cy="10" r="2" />
-                          <path d="m21 16-5-5-9 9" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <span className="text-[11px] font-black uppercase tracking-[0.12em]">Photo</span>
-                      </div>
-                    )}
-                  </div>
-                  <span className={`mt-5 grid place-items-center w-8 h-8 rounded-lg text-white text-sm font-black ${c.badge}`}>
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-3 text-lg font-black text-hackclub-dark">{c.title}</h3>
-                  <p className="mt-1.5 text-hackclub-slate leading-relaxed">{c.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-      )}
-
-
-      {/* ── WHERE THE MONEY GOES (dark, doodle-tinted) ───────────────────── */}
-      {/* Clean straight top edge into the dark band; the scallop wave lives only
-          at the bottom of this section, where it flows into the calm FAQ band
-          (a scallop here competed with the heavy headline + doodle below it). */}
-      <section className="relative bg-hackclub-dark text-white pt-20 sm:pt-28 pb-20 sm:pb-28 overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 opacity-[0.12]">
-          <Image src="/images/hc/doodle-bg.webp" alt="" fill className="object-cover object-center" />
-        </div>
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="font-sans font-black mb-5 leading-[1.05]" style={{ fontSize: "clamp(32px, 5.5vw, 52px)", letterSpacing: "-0.02em" }}>
-            What your donation makes possible
+      {/* ── CHANGE THE LIFE OF A TEENAGER ── */}
+      <section className="relative bg-[#c41e3a] text-white pt-20 sm:pt-28 pb-24 sm:pb-32 overflow-hidden">
+        <WaveDivider color="#fbf7f0" position="top" />
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+          <h2 className="font-display text-center leading-[1.02] mb-14 sm:mb-20 text-[clamp(40px,5.5vw,72px)] lg:whitespace-nowrap">
+            Change the life of a teenager
           </h2>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto mb-14 leading-relaxed">
-            We&apos;re a 501(c)(3) nonprofit, and every dollar goes to teenagers.
-            Here&apos;s the kind of thing it can pay for. At checkout you can tell
-            us which one matters most to you.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-            {[
-              { title: "Laptops", body: "A kid can't build much without a computer of their own. $500 can put a laptop in a teenager's hands.", photo: "/images/hc/photo2.webp" },
-              { title: "First hackathons", body: "Travel help so a teen can meet their community in person. Sometimes a bus ticket is all that's in the way.", photo: "/images/hc/photo4.webp" },
-              { title: "Gap years & big projects", body: "Backing teenagers who take time to build something real, with tools, hardware, and grants.", photo: "/images/hc/photo7.webp" },
-            ].map((c) => (
-              <div key={c.title} className="bg-white/[0.06] rounded-2xl border border-white/10 backdrop-blur-sm overflow-hidden flex flex-col">
-                <div className="relative aspect-[16/10] w-full">
-                  <Image src={c.photo} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" />
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 max-w-md md:max-w-none mx-auto">
+            {LIFE_CHANGES.map((c) => (
+              <div key={c.title}>
+                <div
+                  className={`relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-5 ${c.photo ? "shadow-[0_12px_28px_rgba(0,0,0,0.25)]" : "bg-white/10 border-2 border-dashed border-white/35 grid place-items-center"}`}
+                >
+                  {c.photo ? (
+                    <Image src={c.photo} alt={c.photoAlt} fill className="object-cover" sizes="(max-width: 768px) 448px, 320px" />
+                  ) : (
+                    <span className="text-[11px] font-black uppercase tracking-[0.12em] text-white/70">Photo</span>
+                  )}
                 </div>
-                <div className="p-7">
-                  <h3 className="text-xl font-bold text-hackclub-red mb-2">{c.title}</h3>
-                  <p className="text-white/75 leading-relaxed">{c.body}</p>
-                </div>
+                <h3 className="text-2xl font-bold mb-2">{c.title}</h3>
+                <p className="text-white/85 text-base sm:text-lg leading-relaxed">{c.body}</p>
               </div>
             ))}
           </div>
         </div>
-        {/* The smoke FAQ band rises into the dark section on the HC scallop wave. */}
         <WaveDivider color="#f9fafc" />
       </section>
 
-      {/* ── THE THANK-YOU MERCH ──────────────────────────────────────────── */}
-      {/* Product photos only (the tier pages carry the story): a shelf of the
-          gifts a donation can come with, linking into the tier ladder. */}
-      <section className="bg-hackclub-smoke pt-16 sm:pt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="font-sans font-black text-hackclub-dark leading-[1.05]"
-              style={{ fontSize: "clamp(32px, 5.5vw, 52px)", letterSpacing: "-0.02em" }}>
-            The thank-you merch
-          </h2>
-          <p className="text-lg text-hackclub-slate mt-4 mb-10 max-w-xl mx-auto">
-            Every product comes with a gift from this shelf. The bigger
-            donations pick from more of it.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
-            {[
-              { name: "Bumper Sticker", img: "/gifts/sticker.jpg" },
-              { name: "Mug", img: "/gifts/mug.jpg" },
-              { name: "Tote Bag", img: "/gifts/tote.jpg" },
-              { name: "Tee", img: "/gifts/tee.jpg" },
-              { name: "College Hoodie", img: "/gifts/hoodie.jpg" },
-              { name: "Mom Hoodie", img: "/gifts/mom-sweatshirt.jpg" },
-              { name: "Vest", img: "/gifts/vest.jpg" },
-            ].map((m) => (
-              <Link key={m.name} href="/shop" className="group w-32 sm:w-36">
-                <div className="relative aspect-square rounded-2xl overflow-hidden border border-black/[0.06] shadow-hc-card bg-white transition-shadow duration-150 group-hover:shadow-hc-elevated">
-                  <Image src={m.img} alt={m.name} fill className="object-cover transition-transform duration-200 group-hover:scale-105" sizes="144px" />
-                </div>
-                <p className="mt-2 text-sm font-bold text-hackclub-slate group-hover:text-hackclub-red transition-colors">{m.name}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-      {/* Tinted background so the white cards actually read as cards (on a white
-          page they were invisible — only the faint shadow hinted at them). */}
+      {/* ── FAQ ── */}
       <section id="faq" className="bg-hackclub-smoke pt-16 sm:pt-20 pb-24 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-sans font-black text-hackclub-dark text-center leading-[1.05]"
@@ -266,30 +157,9 @@ const MainPage = () => {
             </a>
           </p>
         </div>
-
-        {/* ── CLOSING CTA ──────────────────────────────────────────────── */}
-        {/* Light, on the smoke band (no heavy gradient box): bold-sans headline
-            in the page's voice, with the gradient living only in the button so
-            it echoes the hero's CTA pill. */}
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32 text-center">
-          <h2 className="font-sans font-black text-hackclub-dark mb-4 leading-[1.05]" style={{ fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.02em" }}>
-            Show the world you&apos;re proud.
-          </h2>
-          <p className="text-xl text-hackclub-slate max-w-xl mx-auto mb-9 leading-relaxed">
-            Pick a product and back the next thing they build. The merch is on us.
-          </p>
-          <Link
-            href="/shop"
-            className="group inline-flex items-center gap-2 font-bold text-lg text-white px-9 py-4 rounded-full shadow-hc-card transition-all duration-150 ease-in-out hover:scale-[1.0625] hover:shadow-hc-elevated"
-            style={{ backgroundImage: "radial-gradient(ellipse farthest-corner at top left, #ff8c37, #ec3750)" }}
-          >
-            <span>Back a teenager</span>
-            <span className="transition-transform duration-150 group-hover:translate-x-1">→</span>
-          </Link>
-        </div>
       </section>
 
-      {/* ── FOOTER (HC-style, shop content) ──────────────────────────────── */}
+      {/* ── FOOTER ── */}
       <HCFooter />
     </div>
   );

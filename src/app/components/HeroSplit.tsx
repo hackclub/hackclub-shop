@@ -1,18 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import HeroDoodleGlow from "./HeroDoodleGlow";
 
-/**
- * The storefront hero: a three-line headline on the left ("Congratulations!"
- * in brand red), two CTAs; on the right, two tilted product
- * cards (crewneck on deep red, mug on maroon), with three enamel pin designs scattered around them.
- *
- * Warm cream background (hackclub-cream) to match the nav. The cards use the
- * real gift photos from /public/gifts; swap the src to change products.
- */
+/** Homepage hero: doodle bg, clothesline garland, headline + CTAs, product cards with pins. */
 
 
-// Enamel pin cutouts placed around the two product cards (decorative).
+// Decorative pin cutouts around the cards.
 const PINS = [
   { src: "/gifts/pins/pin-christmas-wreath-gold.png", w: 269, h: 264, tilt: -10, className: "left-[-1%] sm:left-[-7%] top-[-4%] w-[22%]" },
   { src: "/gifts/pins/pin-raccoon-laptop-gold.png", w: 363, h: 371, tilt: 6, className: "left-[78%] bottom-[6%] w-[24%]" },
@@ -37,14 +31,13 @@ function ProductCard({
   color: string;
   tilt: number;
   sizes: string;
-  /** Transparent-background photo: sits straight on the card colour, uncropped. */
+  /** Transparent PNG: no box, uncropped. */
   cutout?: boolean;
-  /** White-background photo: show the white as cream (multiply blend on a cream box). */
+  /** Turns a white photo background cream (multiply blend). */
   cream?: boolean;
 }) {
   return (
-    // Tilt lives on the wrapper so the Link's hover lift (a Tailwind transform)
-    // isn't overridden by an inline transform.
+    // Tilt on the wrapper so it doesn't override the hover transform.
     <div className={`absolute ${className}`} style={{ transform: `rotate(${tilt}deg)` }}>
       <Link
         href="/shop"
@@ -68,10 +61,10 @@ function ProductCard({
 export default function HeroSplit() {
   return (
     <section className="relative overflow-hidden bg-hackclub-cream flex flex-col min-h-[calc(100svh-64px)]">
-      {/* A garland of small clotheslines along the very top, edge to edge.
-          The art is rotated so both rope ends sit at the same height, so copies
-          repeat seamlessly; extras are clipped. */}
-      <div aria-hidden="true" className="w-full overflow-hidden pt-2">
+      {/* Faint red doodle art; brightens around the cursor. */}
+      <HeroDoodleGlow src="/images/hc/doodle-bg.webp" />
+      {/* Repeating clothesline garland (art is leveled so copies join). */}
+      <div aria-hidden="true" className="relative z-10 w-full overflow-hidden pt-2">
         <div className="flex justify-center h-16 sm:h-24">
           {Array.from({ length: 12 }, (_, i) => (
             <Image
@@ -88,10 +81,10 @@ export default function HeroSplit() {
         </div>
       </div>
 
-      <div className="flex-1 flex items-center">
+      <div className="relative z-10 flex-1 flex items-center">
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pt-8 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-8 items-center">
-          {/* LEFT: the words */}
+          {/* Left: copy */}
           <div className="text-center lg:text-left">
             <h1
               className="font-display font-normal text-hackclub-dark leading-[1.02] mb-6 text-[clamp(44px,6.2vw,80px)]"
@@ -123,7 +116,7 @@ export default function HeroSplit() {
 
           </div>
 
-          {/* RIGHT: tilted product cards + enamel pins */}
+          {/* Right: cards + pins */}
           <div className="relative mx-auto w-full max-w-[520px] aspect-[1.15/1]">
             <ProductCard
               src="/gifts/parent-crewneck.webp"
@@ -145,7 +138,6 @@ export default function HeroSplit() {
               className="right-0 top-[22%] w-[40%] z-20"
               color="bg-[#9b1c31] text-white"
             />
-            {/* Enamel pin designs scattered around the cards like stickers. */}
             {PINS.map((p) => (
               <div
                 key={p.src}

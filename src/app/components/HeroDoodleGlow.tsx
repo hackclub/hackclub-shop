@@ -91,7 +91,7 @@ export default function HeroDoodleGlow({
       style={{ maskImage: fade, WebkitMaskImage: fade }}
     >
       {/* Base layer — always visible across the whole hero. */}
-      <DoodleImg src={src} opacity={0.22} />
+      <DoodleImg src={src} opacity={0.12} />
       {/* Bright layer — revealed only around the cursor. */}
       <div
         ref={glowRef}
@@ -102,7 +102,7 @@ export default function HeroDoodleGlow({
           WebkitMaskImage: revealMask,
         }}
       >
-        <DoodleImg src={src} opacity={0.6} />
+        <DoodleImg src={src} opacity={0.4} />
       </div>
     </div>
   );

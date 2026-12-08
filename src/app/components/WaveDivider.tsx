@@ -10,13 +10,14 @@ import React from "react";
  * which bleeds up). Absolutely positioned to sit flush at the bottom of its
  * nearest positioned ancestor — place it as the last child of the upper section.
  */
-export default function WaveDivider({ color }: { color: string }) {
+// `position="top"` flips it to hang from the top edge (color = band above).
+export default function WaveDivider({ color, position = "bottom" }: { color: string; position?: "top" | "bottom" }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 1920 40"
       preserveAspectRatio="none"
-      className="absolute left-0 right-0 bottom-[-1px] block w-full h-[36px] sm:h-[44px] z-20 pointer-events-none"
+      className={`absolute left-0 right-0 ${position === "top" ? "top-[-1px] rotate-180" : "bottom-[-1px]"} block w-full h-[36px] sm:h-[44px] z-20 pointer-events-none`}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
