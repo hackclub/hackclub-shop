@@ -73,8 +73,6 @@ const Checkout = () => {
     const [secondGifts, setSecondGifts] = useState<Record<string, string>>({});
     const [fundId, setFundId] = useState<string>(DEFAULT_FUND_ID);
     const [dedication, setDedication] = useState('');
-    const [donorName, setDonorName] = useState('');
-    const [donorAnonymous, setDonorAnonymous] = useState(false);
     // Optional custom amount on top of the tier (how a donor gives any total,
     // e.g. the top tier + extra for $1,000+). Dollar string from the input;
     // the server re-validates and caps it. Always a one-time charge.
@@ -413,8 +411,6 @@ const Checkout = () => {
                               donation: {
                                   fundId,
                                   dedication,
-                                  displayName: donorName,
-                                  anonymous: donorAnonymous,
                                   recurring: monthly,
                                   ...(extraUsd > 0 ? { extraCents: Math.round(extraUsd * 100) } : {}),
                                   ...(secondGiftId ? { secondGiftVariantId: secondGiftId } : {}),
@@ -528,7 +524,7 @@ const Checkout = () => {
                         )}
 
                         {/* Donation details — only for carts containing donation tiers.
-                            Fund choice + optional dedication and donor-wall name. */}
+                            Fund choice + optional dedication. */}
                         {!payWithPoints && cart.length > 0 && hasDonation && (
                             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-2xl bg-hackclub-smoke/30 border-2 border-hackclub-smoke space-y-3">
                                 {/* Frequency first: monthly is the default for every tier
@@ -692,28 +688,6 @@ const Checkout = () => {
                                         className="w-full px-3 py-2 border-2 border-hackclub-smoke rounded-lg focus:outline-none focus-visible:border-hackclub-red focus-visible:ring-2 focus-visible:ring-hackclub-red/40 text-hackclub-dark font-medium"
                                     />
                                 </div>
-                                <div>
-                                    <label htmlFor="donation-donor-name" className="block text-sm font-bold text-hackclub-slate mb-1">Name on the donor wall (optional)</label>
-                                    <input
-                                        id="donation-donor-name"
-                                        type="text"
-                                        maxLength={60}
-                                        placeholder="The Chen Family"
-                                        value={donorName}
-                                        onChange={(e) => setDonorName(e.target.value)}
-                                        disabled={donorAnonymous}
-                                        className={`w-full px-3 py-2 border-2 border-hackclub-smoke rounded-lg focus:outline-none focus-visible:border-hackclub-red focus-visible:ring-2 focus-visible:ring-hackclub-red/40 text-hackclub-dark font-medium ${donorAnonymous ? 'opacity-50 cursor-not-allowed' : ''}`}
-                                    />
-                                </div>
-                                <label className="flex items-center gap-2 cursor-pointer select-none">
-                                    <input
-                                        type="checkbox"
-                                        checked={donorAnonymous}
-                                        onChange={(e) => setDonorAnonymous(e.target.checked)}
-                                        className="w-4 h-4 accent-hackclub-red"
-                                    />
-                                    <span className="text-sm font-bold text-hackclub-slate">Keep my donation anonymous</span>
-                                </label>
                             </motion.div>
                         )}
 

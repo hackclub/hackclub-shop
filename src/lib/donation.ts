@@ -88,8 +88,6 @@ export interface DonationTierConfig {
 export interface DonationCheckoutInput {
     fundId?: string;
     dedication?: string;   // "in honor of Maya"
-    displayName?: string;  // how the donor wants to appear on the donor wall
-    anonymous?: boolean;
     // Optional extra donation on top of the tier amount, integer cents. This is
     // how a donor gives a custom amount (e.g. the top tier + extra = any total
     // over $1,000). Pure donation: no gift, fully deductible, nontaxable.
@@ -107,14 +105,11 @@ export const EXTRA_DONATION_MAX_CENTS = 100_000_00;
 
 /**
  * Sanitized donor fields, ready to store on the order. Free-text fields are
- * client-controlled and end up on receipts and (Slice 3) a public donor wall,
- * so they're trimmed and length-capped here — one gate for every caller.
+ * client-controlled and end up on receipts, so they're trimmed and length-capped here — one gate for every caller.
  */
 export function sanitizeDonationInput(input: DonationCheckoutInput | undefined): {
     fundId: string;
     dedication?: string;
-    displayName?: string;
-    isAnonymous: boolean;
     extraCents: number;
     recurring: boolean;
     secondGiftVariantId?: string;
@@ -133,8 +128,6 @@ export function sanitizeDonationInput(input: DonationCheckoutInput | undefined):
     return {
         fundId: getDonationFund(input?.fundId).id,
         dedication: clip(input?.dedication, 140),
-        displayName: clip(input?.displayName, 60),
-        isAnonymous: Boolean(input?.anonymous),
         extraCents,
         recurring: Boolean(input?.recurring),
         secondGiftVariantId: clip(input?.secondGiftVariantId, 100),

@@ -705,8 +705,7 @@ function PhilanthropistSplit({ product }: { product: Product }) {
 
 /**
  * The recurring rung: $500/month Sustainer. Not a catalog product — the button
- * POSTs to the subscription checkout route and hands off to Stripe (which also
- * collects the donor-wall name). Sits last in the ladder as the "can't pick a
+ * POSTs to the subscription checkout route and hands off to Stripe. Sits last in the ladder as the "can't pick a
  * tier? just stay close" option.
  */
 function SustainerCard() {
@@ -738,9 +737,8 @@ function SustainerCard() {
                     $500<span className="text-xl text-white/60">/month</span>
                 </p>
                 <p className="text-sm text-white/70 font-medium leading-relaxed">
-                    Our biggest commitment: a monthly donation with a permanent spot on
-                    the donor wall and a members-only thank-you gift each year. Cancel
-                    anytime.
+                    Our biggest commitment: a monthly donation with a members-only
+                    thank-you gift each year. Cancel anytime.
                 </p>
                 {failed && (
                     <p className="text-sm font-bold text-hackclub-red">Couldn&apos;t start checkout. Please try again.</p>

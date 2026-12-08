@@ -100,7 +100,7 @@ const ThankYouInner = () => {
   const sub =
     status === 'paid'
       ? (isSustainer
-          ? "You're a Hack Club Sustainer now. Your monthly donation is live, and your name is headed for the donor wall."
+          ? "You're a Hack Club Sustainer now. Your monthly donation is live. Thank you for staying close."
           : donation
             ? 'Your donation is in. Your thank-you gift ships soon, and your tax receipt is in your inbox.'
             : 'Your order has been successfully placed.')

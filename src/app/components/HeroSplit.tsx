@@ -111,7 +111,7 @@ export default function HeroSplit() {
                 href="/shop"
                 className="inline-flex items-center justify-center font-bold text-base text-white bg-hackclub-red px-8 py-3.5 rounded-full shadow-[0_4px_0_#b8243a] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_6px_0_#b8243a] active:translate-y-0.5 active:shadow-[0_2px_0_#b8243a]"
               >
-                Shop merch
+                Buy merch
               </Link>
               <a
                 href="https://hackclub.com/philanthropy/"

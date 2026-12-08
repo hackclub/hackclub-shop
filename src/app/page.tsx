@@ -4,13 +4,6 @@ import Image from "next/image";
 import HeroSplit from "./components/HeroSplit";
 import HCFooter from "./components/HCFooter";
 import WaveDivider from "./components/WaveDivider";
-import { unstable_cache } from "next/cache";
-import { getImpactStats } from "../lib/donorWall";
-
-// Live impact meters read Redis. The Upstash client's fetches are no-store
-// (which would force this page dynamic), so the read is wrapped in
-// unstable_cache: one Redis hit per 5 minutes, not per pageview.
-const getCachedImpact = unstable_cache(() => getImpactStats(), ["homepage-impact"], { revalidate: 300 });
 
 /**
  * Parent-facing storefront landing, built in the Hack Club design language:
@@ -115,20 +108,7 @@ const LIFE_CHANGES: { title: string; body: string; photo: string | null; photoAl
   },
 ];
 
-const dollars = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-
-const MainPage = async () => {
-  // Live impact numbers (fail-soft to zeros; meters hide until money moves).
-  // Meters show dollars raised toward each cause. No "N laptops funded" style
-  // outcome claims: funds are donor preferences and the causes are examples of
-  // where the money goes, not earmarked pledges (see FINANCE_QUESTIONS.md Q5).
-  const impact = await getCachedImpact();
-  const meterFor = (fundId: string): string | null => {
-    const fund = impact.funds[fundId];
-    if (!fund || fund.amount <= 0) return null;
-    return `${dollars(fund.amount)} raised so far`;
-  };
-
+const MainPage = () => {
   return (
     <div className="min-h-screen bg-white font-sans">
       {/* ── HERO: words left, vertical photo marquee right ──────────────── */}
@@ -175,31 +155,6 @@ const MainPage = async () => {
       </section>
       )}
 
-      {/* ── THE STORY ────────────────────────────────────────────────────── */}
-      <section id="story" className="max-w-2xl mx-auto px-4 sm:px-6 py-20 sm:py-28 scroll-mt-20">
-        <h2 className="font-sans font-black text-hackclub-dark text-center leading-[1.05] mb-8"
-            style={{ fontSize: "clamp(34px, 6vw, 52px)", letterSpacing: "-0.02em" }}>
-          The kid who can&apos;t stop building
-        </h2>
-        <div className="space-y-6 text-xl text-hackclub-slate leading-relaxed">
-          <p>
-            Somewhere right now, a kid is up too late, deep in a project
-            nobody assigned them. A game. A website. A little robot. Something
-            they decided the world should have, and then made.
-          </p>
-          <p>
-            That&apos;s a Hack Clubber. Optimistic, a little stubborn,
-            convinced they can build their way to a better thing. Hack Club is
-            the community of teenagers around the world who feel exactly that
-            way, and the hackathons, clubs, and tools that help them do it.
-          </p>
-          <p className="text-hackclub-dark font-bold">
-            This shop is how the people who love them chip in: pick a
-            product, take home the merch as our thanks, and put every dollar
-            into the next thing they build.
-          </p>
-        </div>
-      </section>
 
       {/* ── WHERE THE MONEY GOES (dark, doodle-tinted) ───────────────────── */}
       {/* Clean straight top edge into the dark band; the scallop wave lives only
@@ -220,9 +175,9 @@ const MainPage = async () => {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
             {[
-              { title: "Laptops", body: "A kid can't build much without a computer of their own. $500 can put a laptop in a teenager's hands.", photo: "/images/hc/photo2.webp", meter: meterFor("laptop") },
-              { title: "First hackathons", body: "Travel help so a teen can meet their community in person. Sometimes a bus ticket is all that's in the way.", photo: "/images/hc/photo4.webp", meter: meterFor("first-hackathon") },
-              { title: "Gap years & big projects", body: "Backing teenagers who take time to build something real, with tools, hardware, and grants.", photo: "/images/hc/photo7.webp", meter: meterFor("gap-year") },
+              { title: "Laptops", body: "A kid can't build much without a computer of their own. $500 can put a laptop in a teenager's hands.", photo: "/images/hc/photo2.webp" },
+              { title: "First hackathons", body: "Travel help so a teen can meet their community in person. Sometimes a bus ticket is all that's in the way.", photo: "/images/hc/photo4.webp" },
+              { title: "Gap years & big projects", body: "Backing teenagers who take time to build something real, with tools, hardware, and grants.", photo: "/images/hc/photo7.webp" },
             ].map((c) => (
               <div key={c.title} className="bg-white/[0.06] rounded-2xl border border-white/10 backdrop-blur-sm overflow-hidden flex flex-col">
                 <div className="relative aspect-[16/10] w-full">
@@ -232,23 +187,10 @@ const MainPage = async () => {
                 <div className="p-7">
                   <h3 className="text-xl font-bold text-hackclub-red mb-2">{c.title}</h3>
                   <p className="text-white/75 leading-relaxed">{c.body}</p>
-                  {c.meter && (
-                    <p className="mt-4 text-sm font-black text-white/90 bg-white/[0.08] rounded-full px-3.5 py-1.5 inline-block">
-                      {c.meter}
-                    </p>
-                  )}
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-12 text-white/80 font-bold">
-            {impact.totalCount > 0 && (
-              <span className="mr-2">{dollars(impact.totalAmount)} raised by {impact.totalCount} donor{impact.totalCount === 1 ? "" : "s"} so far.</span>
-            )}
-            <Link href="/donors" className="text-hackclub-red hover:text-hackclub-orange underline decoration-2 underline-offset-4 transition-colors">
-              See the donor wall →
-            </Link>
-          </p>
         </div>
         {/* The smoke FAQ band rises into the dark section on the HC scallop wave. */}
         <WaveDivider color="#f9fafc" />
@@ -291,7 +233,7 @@ const MainPage = async () => {
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
       {/* Tinted background so the white cards actually read as cards (on a white
           page they were invisible — only the faint shadow hinted at them). */}
-      <section className="bg-hackclub-smoke pt-16 sm:pt-20 pb-24">
+      <section id="faq" className="bg-hackclub-smoke pt-16 sm:pt-20 pb-24 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-sans font-black text-hackclub-dark text-center leading-[1.05]"
               style={{ fontSize: "clamp(32px, 5.5vw, 52px)", letterSpacing: "-0.02em" }}>

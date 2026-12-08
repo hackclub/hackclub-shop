@@ -138,38 +138,42 @@ const Navigation = () => {
       <nav className="sticky top-0 z-[10000] bg-hackclub-cream/90 backdrop-blur-md border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative flex justify-between items-center h-16">
-            <button
-              className="flex items-center bg-none border-none p-0 cursor-pointer"
-              aria-label="Hack Club Shop home"
-              onClick={async () => {
-                await bagIconRef.current?.closeAndWait();
-                router.push('/');
-              }}
-            >
-              <ShoppingBagIcon ref={bagIconRef} />
-            </button>
-
-            {/* Center links */}
-            <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-              {[
-                { href: '/shop', label: 'Merch' },
-                { href: '/#story', label: 'Stories' },
-                { href: '/donors', label: 'Donor Wall' },
-              ].map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={`font-bold text-[15px] transition-colors hover:text-hackclub-red ${pathname === l.href ? 'text-hackclub-red' : 'text-hackclub-dark'}`}
-                >
-                  {l.label}
-                </Link>
-              ))}
+            {/* Left: logo + main links */}
+            <div className="flex items-center gap-4 sm:gap-8">
+              <button
+                className="flex items-center bg-none border-none p-0 cursor-pointer"
+                aria-label="Hack Club Shop home"
+                onClick={async () => {
+                  await bagIconRef.current?.closeAndWait();
+                  router.push('/');
+                }}
+              >
+                <ShoppingBagIcon ref={bagIconRef} />
+              </button>
+              <Link
+                href="/shop"
+                className={`font-bold text-base sm:text-xl transition-colors hover:text-hackclub-red ${pathname === '/shop' ? 'text-hackclub-red' : 'text-hackclub-dark'}`}
+              >
+                Merch
+              </Link>
+              <a
+                href="https://hackclub.com/philanthropy/"
+                className="font-bold text-base sm:text-xl text-hackclub-dark transition-colors hover:text-hackclub-red"
+              >
+                Donate
+              </a>
+              <Link
+                href="/#faq"
+                className="font-bold text-base sm:text-xl text-hackclub-dark transition-colors hover:text-hackclub-red"
+              >
+                FAQ
+              </Link>
               {session && isAdmin && (
-                <>
-                  <Link href="/submit" className="font-bold text-[15px] text-hackclub-red hover:text-hackclub-orange transition-colors">Submit</Link>
-                  <Link href="/orders" className="font-bold text-[15px] text-hackclub-dark hover:text-hackclub-red transition-colors">Orders</Link>
-                  <Link href="/admin" className="font-bold text-[15px] text-hackclub-red hover:text-hackclub-orange transition-colors">Admin</Link>
-                </>
+                <div className="hidden md:flex items-center gap-8">
+                  <Link href="/submit" className="font-bold text-base sm:text-xl text-hackclub-red hover:text-hackclub-orange transition-colors">Submit</Link>
+                  <Link href="/orders" className="font-bold text-base sm:text-xl text-hackclub-dark hover:text-hackclub-red transition-colors">Orders</Link>
+                  <Link href="/admin" className="font-bold text-base sm:text-xl text-hackclub-red hover:text-hackclub-orange transition-colors">Admin</Link>
+                </div>
               )}
             </div>
 

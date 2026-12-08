@@ -5,7 +5,6 @@ import { getGuestOrder, getGuestOrderBySession, updateGuestOrder, deleteGuestOrd
 import { mirrorOrder } from '../../../../lib/airtableMirror';
 import { sendEmail, buildOrderConfirmation, buildAdminNewOrder } from '../../../../lib/email';
 import { commitReserved, release, claimOrderSettlement } from '../../../../lib/inventory';
-import { recordDonation, recordDonationEntry, bumpImpact } from '../../../../lib/donorWall';
 import { getStripe as getStripeClient } from '../../../../lib/stripe';
 import { CATALOG_MANAGED_FLAG } from '../../../../lib/catalogMapping';
 import { buildCatalogProduct, putCatalogCache, dropCatalogCache } from '../../../../lib/catalog';
@@ -20,8 +19,7 @@ import { buildCatalogProduct, putCatalogCache, dropCatalogCache } from '../../..
  * then STRIPE_WEBHOOK_SECRET_TEST); whichever verifies identifies the slot the
  * event came from. Test-slot events finalize their (isTest-stamped) orders and
  * release holds exactly like live ones, but never touch live aggregates: no
- * donor-wall entries, no impact bumps, no admin new-order alert, and no
- * catalog-cache writes (the live account's products are the storefront's
+ * admin new-order alert and no catalog-cache writes (the live account's products are the storefront's
  * source of truth).
  */
 
@@ -70,28 +68,9 @@ export async function POST(request: Request) {
             case 'checkout.session.completed': {
                 const session = event.data.object as Stripe.Checkout.Session;
 
-                // Sustainer subscription start: no shop order exists — write the
-                // donor-wall entry + first month's impact directly. The claim
-                // makes duplicate deliveries no-ops.
-                if (session.mode === 'subscription' && session.metadata?.sustainer === '1') {
-                    if (session.payment_status !== 'paid') break;
-                    // Test-slot sustainer signups never reach the public wall.
-                    if (!isLiveEvent) break;
-                    if (!(await claimOrderSettlement(`sustain:${session.id}`))) break;
-                    const wallName = session.custom_fields
-                        ?.find((f) => f.key === 'donor_wall_name')?.text?.value?.trim()
-                        .slice(0, 60) || undefined;
-                    await recordDonationEntry({
-                        orderId: `sustain_${session.id}`,
-                        tier: 'Sustainer',
-                        fundId: 'general',
-                        amount: typeof session.amount_total === 'number' ? session.amount_total / 100 : 25,
-                        displayName: wallName,
-                        isAnonymous: false,
-                        donatedAt: new Date().toISOString(),
-                    });
-                    break;
-                }
+                // Sustainer subscription start: no shop order exists, and
+                // Stripe owns the subscription, so there's nothing to settle here.
+                if (session.mode === 'subscription' && session.metadata?.sustainer === '1') break;
 
                 const orderId = session.metadata?.orderId;
 
@@ -156,10 +135,6 @@ export async function POST(request: Request) {
                 });
 
                 if (updated) {
-                    // Donor wall + impact meters (server-only write; no-op for
-                    // non-donation orders, best-effort on Redis hiccups). Test
-                    // orders never reach the public wall or the meters.
-                    if (isLiveEvent && !updated.isTest) void recordDonation(updated);
                     // Mirror still runs for test orders — the sheet has an Is Test
                     // column, so the record matches what admins see in the shop.
                     void mirrorOrder(updated);
@@ -171,23 +146,6 @@ export async function POST(request: Request) {
                         if (adminMsg) void sendEmail(adminMsg);
                     }
                 }
-                break;
-            }
-            case 'invoice.paid': {
-                // Monthly renewal (Sustainer OR a monthly donation tier): bump
-                // wall entry — the donor is already on the wall). The first
-                // invoice (billing_reason=subscription_create) is counted by
-                // checkout.session.completed above, so only cycles count here.
-                const invoice = event.data.object as Stripe.Invoice;
-                if (invoice.billing_reason !== 'subscription_cycle') break;
-                // Subscription metadata is snapshotted onto the invoice's parent
-                // details, so no extra Stripe read is needed to identify ours.
-                const subMeta = invoice.parent?.subscription_details?.metadata;
-                if (subMeta?.sustainer !== '1' && subMeta?.donation !== '1') break;
-                // Test-slot renewals must not inflate the public impact meters.
-                if (!isLiveEvent) break;
-                if (!(await claimOrderSettlement(`invoice:${invoice.id}`))) break;
-                await bumpImpact(subMeta.fund || 'general', invoice.amount_paid / 100);
                 break;
             }
             case 'checkout.session.expired': {

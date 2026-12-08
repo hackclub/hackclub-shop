@@ -85,8 +85,7 @@ export interface OrderHcb {
  * Donation-tier summary for an order that contains donation-tier items (the
  * shop's donation pivot: donate at a tier, merch is the thank-you gift).
  * Amounts are USD, captured at checkout from the verified catalog prices — the
- * receipt email turns this into the IRS quid-pro-quo acknowledgment, and the
- * donor wall (Slice 3) reads displayName/dedication/isAnonymous from here.
+ * receipt email turns this into the IRS quid-pro-quo acknowledgment.
  */
 export interface OrderDonation {
     tier: string;             // tier name of the largest donation line, e.g. "Philanthropist"
@@ -95,8 +94,6 @@ export interface OrderDonation {
     fmvAmount: number;        // fair market value of the thank-you gifts (USD)
     deductibleAmount: number; // amount minus fmvAmount, floored at 0 (USD)
     dedication?: string;      // "in honor of Maya"
-    displayName?: string;     // donor-wall name, e.g. "The Chen Family"
-    isAnonymous?: boolean;
     // Legacy: the numbered-vest program (retired 2026-07) minted a 1–100 number
     // at settlement. Kept so old orders' receipts and packing slips still show it.
     vestNumber?: number;

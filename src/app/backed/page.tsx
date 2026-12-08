@@ -56,12 +56,6 @@ export default function BackedPage({ searchParams }: { searchParams: Search }) {
                 >
                     Back a teenager →
                 </Link>
-                <Link
-                    href="/donors"
-                    className="inline-flex items-center gap-2 font-bold text-lg text-white/80 hover:text-white px-7 py-4 rounded-full border-2 border-white/20 hover:border-white/50 transition-colors"
-                >
-                    See the donor wall
-                </Link>
             </div>
         </div>
     );

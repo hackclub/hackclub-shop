@@ -64,7 +64,7 @@ export async function POST(request: Request) {
             shippingCountry?: string;
             checkoutData?: Record<string, string | ShippingAddress>;
             selectedRate?: { rateId: string; shipmentId: string; quoteId?: string };
-            // Donor-provided fields (fund choice, dedication, donor-wall name).
+            // Donor-provided fields (fund choice, dedication).
             // Only honored when the verified cart actually contains donation tiers.
             donation?: DonationCheckoutInput;
         };
@@ -292,8 +292,7 @@ export async function POST(request: Request) {
 
         // Monthly giving: the tier bills as a subscription. The thank-you gift
         // still ships once (stock is held exactly like a one-time order), the
-        // FMV disclosure applies to the first payment, and renewals bump the
-        // impact meters via the invoice.paid webhook. Mixing a subscription
+        // FMV disclosure applies to the first payment. Mixing a subscription
         // with ordinary shop items in one Stripe session isn't supported.
         const wantsRecurring = Boolean(donor?.recurring);
         if (wantsRecurring && donationItems.length !== validation.items!.length) {
@@ -427,7 +426,7 @@ export async function POST(request: Request) {
         }
 
         // Donation summary for the order: totals across donation-tier lines plus
-        // the extra amount plus the donor's sanitized fund/dedication/wall-name
+        // the extra amount plus the donor's sanitized fund/dedication
         // input. The receipt email renders this as the IRS acknowledgment.
         let orderDonation: Order['donation'];
         if (donationItems.length > 0 && donor) {
@@ -447,8 +446,6 @@ export async function POST(request: Request) {
                 fmvAmount: fmvTotalCents / 100,
                 deductibleAmount: deductibleCents(amountCents, fmvTotalCents) / 100,
                 ...(donor.dedication ? { dedication: donor.dedication } : {}),
-                ...(donor.displayName ? { displayName: donor.displayName } : {}),
-                isAnonymous: donor.isAnonymous,
                 ...(wantsRecurring ? { recurring: true } : {}),
             };
         }
@@ -557,8 +554,7 @@ export async function POST(request: Request) {
                     }],
                 }
                 : {}),
-            // Renewal invoices carry this metadata so the invoice.paid webhook
-            // can bump the impact meters without another Stripe read.
+            // Tag the subscription so it's identifiable as a shop donation in Stripe.
             ...(wantsRecurring && donor
                 ? { subscription_data: { metadata: { donation: '1', fund: donor.fundId, orderId, ...donationMetadata } } }
                 : {}),
@@ -620,7 +616,7 @@ export async function POST(request: Request) {
             stripeSessionId: session.id,
             stripeMode: mode,
             // Test-mode orders are junk data by definition: stamping isTest makes
-            // stats, finance, the warehouse queue, and the donor wall ignore them.
+            // stats, finance, and the warehouse queue ignore them.
             ...(mode === 'test' ? { isTest: true } : {}),
             shippingCountry: country,
             shippingAddress,

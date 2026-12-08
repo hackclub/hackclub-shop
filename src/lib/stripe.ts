@@ -23,7 +23,7 @@ import { isAdmin } from './adminAuth';
  * source of truth for the storefront. Test-mode checkouts therefore always
  * bill via inline price_data (live Price ids don't exist in the test
  * account), and orders they create are stamped `isTest` so stats, finance,
- * the warehouse queue, and the donor wall all ignore them.
+ * and the warehouse queue all ignore them.
  */
 
 export type StripeMode = 'live' | 'test';
