@@ -3,6 +3,7 @@ import Image from "next/image";
 import HeroSplit from "./components/HeroSplit";
 import HCFooter from "./components/HCFooter";
 import WaveDivider from "./components/WaveDivider";
+import VideoCollage from "./components/VideoCollage";
 
 /** Parent-facing storefront homepage: hero → red band → FAQ. */
 
@@ -94,6 +95,9 @@ const MainPage = () => {
     <div className="min-h-screen bg-white font-sans">
       {/* ── HERO ── */}
       <HeroSplit />
+
+      {/* ── VIDEO + EVENT PHOTOS ── */}
+      <VideoCollage />
 
       {/* ── CHANGE THE LIFE OF A TEENAGER ── */}
       <section className="relative bg-[#c41e3a] text-white pt-20 sm:pt-28 pb-24 sm:pb-32 overflow-hidden">
