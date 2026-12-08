@@ -23,6 +23,7 @@ module.exports = {
           smoke: "#f9fafc",
           snow: "#ffffff",
           slate: "#3c4858",
+          cream: "#fbf7f0",
         },
       },
       fontFamily: {
@@ -35,6 +36,7 @@ module.exports = {
           "Roboto",
           "sans-serif",
         ],
+        display: ["Zarathustra", "Georgia", "Times New Roman", "serif"],
       },
     },
   },

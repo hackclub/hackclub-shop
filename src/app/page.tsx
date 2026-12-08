@@ -84,6 +84,37 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
+// "Change the life of a teenager" section: hidden for now. Set to true to show it again.
+const SHOW_LIFE_CHANGES = false;
+
+// "Change the life of a teenager" cards. Set `photo` to fill a slot.
+const LIFE_CHANGES: { title: string; body: string; photo: string | null; photoAlt: string; tint: string; badge: string }[] = [
+  {
+    title: "Prizes and grants",
+    body: "Rewards and small grants that help teens finish what they start and ship it.",
+    photo: null,
+    photoAlt: "",
+    tint: "bg-hackclub-red/10",
+    badge: "bg-hackclub-red",
+  },
+  {
+    title: "Travel stipends",
+    body: "Help getting to hackathons and events, so distance isn't what keeps a teen from their community.",
+    photo: null,
+    photoAlt: "",
+    tint: "bg-hackclub-orange/15",
+    badge: "bg-hackclub-orange",
+  },
+  {
+    title: "Teen gap year engineers",
+    body: "Backing teens who take a year to build full-time, so money isn't the reason they stop.",
+    photo: null,
+    photoAlt: "",
+    tint: "bg-hackclub-blue/10",
+    badge: "bg-hackclub-blue",
+  },
+];
+
 const dollars = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 
 const MainPage = async () => {
@@ -103,8 +134,49 @@ const MainPage = async () => {
       {/* ── HERO: words left, vertical photo marquee right ──────────────── */}
       <HeroSplit />
 
+      {/* ── CHANGE THE LIFE OF A TEENAGER ────────── ──────────────────── */}
+      {/* Cream continues from the hero into a white panel of three causes. To add a photo, set `photo` to a
+          path under /public (e.g. "/images/hc/photo2.webp"); null shows the
+          tinted placeholder. */}
+      {SHOW_LIFE_CHANGES && (
+      <section className="bg-hackclub-cream pb-20 sm:pb-28">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="bg-white rounded-[28px] p-6 sm:p-10 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.04]">
+            <h2 className="font-sans font-black text-hackclub-dark uppercase tracking-[0.06em] leading-tight mb-8 text-[clamp(24px,3.6vw,36px)]">
+              Change the life of a teenager
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+              {LIFE_CHANGES.map((c, i) => (
+                <div key={c.title}>
+                  <div className={`relative aspect-[6/5] rounded-2xl overflow-hidden ${c.photo ? "" : `${c.tint} border-2 border-dashed border-black/10 grid place-items-center`}`}>
+                    {c.photo ? (
+                      <Image src={c.photo} alt={c.photoAlt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 320px" />
+                    ) : (
+                      <div className="flex flex-col items-center gap-1.5 text-hackclub-muted">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-6 h-6">
+                          <rect x="3" y="4" width="18" height="16" rx="2" />
+                          <circle cx="9" cy="10" r="2" />
+                          <path d="m21 16-5-5-9 9" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span className="text-[11px] font-black uppercase tracking-[0.12em]">Photo</span>
+                      </div>
+                    )}
+                  </div>
+                  <span className={`mt-5 grid place-items-center w-8 h-8 rounded-lg text-white text-sm font-black ${c.badge}`}>
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-3 text-lg font-black text-hackclub-dark">{c.title}</h3>
+                  <p className="mt-1.5 text-hackclub-slate leading-relaxed">{c.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      )}
+
       {/* ── THE STORY ────────────────────────────────────────────────────── */}
-      <section className="max-w-2xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+      <section id="story" className="max-w-2xl mx-auto px-4 sm:px-6 py-20 sm:py-28 scroll-mt-20">
         <h2 className="font-sans font-black text-hackclub-dark text-center leading-[1.05] mb-8"
             style={{ fontSize: "clamp(34px, 6vw, 52px)", letterSpacing: "-0.02em" }}>
           The kid who can&apos;t stop building

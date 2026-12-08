@@ -24,6 +24,7 @@ export default {
           smoke: '#f9fafc',
           snow: '#ffffff',
           slate: '#3c4858',
+          cream: '#fbf7f0',
         },
       },
       fontFamily: {

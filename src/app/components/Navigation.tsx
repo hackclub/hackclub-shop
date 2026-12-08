@@ -7,11 +7,11 @@ import { CartContext } from '../../context/CartContext';
 import Image from 'next/image';
 import CartModal from './CartModal';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useSession, signOut } from 'next-auth/react';
-import { usePathway } from '../../lib/usePathway';
 import Lottie from 'lottie-react';
 import animationData from '../../../public/images/shopping-bag.json';
 import type { LottieRefCurrentProps } from 'lottie-react';
+import { useSession, signOut } from 'next-auth/react';
+
 
 const ShoppingBagIcon = forwardRef<{ closeAndWait: () => Promise<void> }, unknown>((props, ref) => {
   const lottieRef = useRef<LottieRefCurrentProps>(null);
@@ -67,7 +67,6 @@ const Navigation = () => {
   const bagIconRef = useRef<{ closeAndWait: () => Promise<void> }>(null);
   const cartContext = useContext(CartContext);
   const { data: session, status } = useSession();
-  const { isAdminMode } = usePathway();
   const [isClient, setIsClient] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [, setPrevPrice] = useState(0);
@@ -126,7 +125,7 @@ const Navigation = () => {
     return null;
   }
 
-  const { cart, totalPrice } = cartContext;
+  const { cart } = cartContext;
 
   if (!isClient) {
     return null;
@@ -134,82 +133,43 @@ const Navigation = () => {
 
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-  const AnimatedPrice = ({ value, shouldAnimate }: { value: number; shouldAnimate: boolean }) => {
-    const priceStr = value.toFixed(2);
-    const chars = priceStr.split('');
-    
-    return (
-      <span className="inline-flex">
-        {chars.map((char, i) => (
-          <motion.span
-            key={`${char}-${i}-${value}`}
-            initial={shouldAnimate ? { y: -20, opacity: 0 } : false}
-            animate={{ y: 0, opacity: 1 }}
-            transition={shouldAnimate ? { delay: i * 0.02, duration: 0.2 } : { duration: 0 }}
-            className="inline-block"
-          >
-            {char}
-          </motion.span>
-        ))}
-      </span>
-    );
-  };
-
   return (
     <>
-      <nav className="sticky top-0 z-[10000] bg-white border-b border-gray-200 shadow-sm">
+      <nav className="sticky top-0 z-[10000] bg-hackclub-cream/90 backdrop-blur-md border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-8">
-              <button
-                className="flex items-center bg-none border-none p-0 cursor-pointer"
-                onClick={async () => {
-                  await bagIconRef.current?.closeAndWait();
-                  router.push('/');
-                }}
-              >
-                <ShoppingBagIcon ref={bagIconRef} />
-              </button>
+          <div className="relative flex justify-between items-center h-16">
+            <button
+              className="flex items-center bg-none border-none p-0 cursor-pointer"
+              aria-label="Hack Club Shop home"
+              onClick={async () => {
+                await bagIconRef.current?.closeAndWait();
+                router.push('/');
+              }}
+            >
+              <ShoppingBagIcon ref={bagIconRef} />
+            </button>
 
-              <Link
-                href="/shop"
-                className="text-hackclub-slate hover:text-hackclub-red font-bold text-xl transition-colors"
-              >
-                Browse
-              </Link>
-
-              <Link
-                href="/donors"
-                className="text-hackclub-slate hover:text-hackclub-red font-bold text-xl transition-colors"
-              >
-                Donors
-              </Link>
-
+            {/* Center links */}
+            <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+              {[
+                { href: '/shop', label: 'Merch' },
+                { href: '/#story', label: 'Stories' },
+                { href: '/donors', label: 'Donor Wall' },
+              ].map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`font-bold text-[15px] transition-colors hover:text-hackclub-red ${pathname === l.href ? 'text-hackclub-red' : 'text-hackclub-dark'}`}
+                >
+                  {l.label}
+                </Link>
+              ))}
               {session && isAdmin && (
-                <Link
-                  href="/submit"
-                  className="text-hackclub-red hover:text-hackclub-orange font-bold text-xl transition-colors"
-                >
-                  Submit
-                </Link>
-              )}
-
-              {session && (
-                <Link
-                  href="/orders"
-                  className="text-hackclub-slate hover:text-hackclub-red font-bold text-xl transition-colors"
-                >
-                  Orders
-                </Link>
-              )}
-
-              {session && isAdmin && (
-                <Link
-                  href="/admin"
-                  className="text-hackclub-red hover:text-hackclub-orange font-bold text-xl transition-colors flex items-center gap-1.5"
-                >
-                  Admin
-                </Link>
+                <>
+                  <Link href="/submit" className="font-bold text-[15px] text-hackclub-red hover:text-hackclub-orange transition-colors">Submit</Link>
+                  <Link href="/orders" className="font-bold text-[15px] text-hackclub-dark hover:text-hackclub-red transition-colors">Orders</Link>
+                  <Link href="/admin" className="font-bold text-[15px] text-hackclub-red hover:text-hackclub-orange transition-colors">Admin</Link>
+                </>
               )}
             </div>
 
@@ -285,43 +245,21 @@ const Navigation = () => {
               whileTap={{ scale: 0.95 }}
               animate={shouldAnimateCart ? { scale: [1, 1.1, 1] } : {}}
               transition={{ duration: 0.3 }}
-              className="flex items-center gap-2 bg-hackclub-red hover:bg-hackclub-orange text-white px-4 py-2 rounded-full font-bold transition-all shadow-md hover:shadow-lg"
+              aria-label={`Cart, ${itemCount} item${itemCount === 1 ? '' : 's'}`}
+              className="flex items-center gap-2 bg-hackclub-dark hover:bg-black text-white pl-4 pr-2 py-1.5 rounded-full font-bold text-sm transition-colors"
             >
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                className="h-5 w-5" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                stroke="currentColor"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" 
-                />
-              </svg>
-              {shouldAnimateCart ? (
-                <AnimatePresence mode="wait">
-                  <motion.span 
-                    key={itemCount}
-                    initial={{ y: -10, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 10, opacity: 0 }}
-                    className="hidden sm:inline"
-                  >
-                    {itemCount}
-                  </motion.span>
-                </AnimatePresence>
-              ) : (
-                <span className="hidden sm:inline">{itemCount}</span>
-              )}
-              {/* Admin full-catalog mode can hold points-priced items whose cart
-                  "price" is a points count, so a $ total would be wrong there.
-                  Public shoppers are all-cash and get the real dollar total. */}
-              {!isAdminMode && (
-                <span className="hidden md:inline">· $<AnimatedPrice value={totalPrice} shouldAnimate={shouldAnimateCart} /></span>
-              )}
+              <span>Cart</span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={itemCount}
+                  initial={shouldAnimateCart ? { y: -8, opacity: 0 } : false}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: 8, opacity: 0 }}
+                  className="grid place-items-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-hackclub-red text-white text-xs font-black"
+                >
+                  {itemCount}
+                </motion.span>
+              </AnimatePresence>
             </motion.button>
             </div>
           </div>
