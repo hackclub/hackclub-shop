@@ -108,6 +108,8 @@ export default function HeroSplit() {
               </Link>
               <a
                 href="https://hackclub.com/philanthropy/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center font-bold text-base text-hackclub-dark bg-white/60 px-7 py-3.5 rounded-full border-2 border-hackclub-dark transition-colors duration-150 hover:bg-hackclub-dark hover:text-white"
               >
                 Donate

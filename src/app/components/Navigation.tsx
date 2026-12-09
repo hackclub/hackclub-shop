@@ -158,6 +158,8 @@ const Navigation = () => {
               </Link>
               <a
                 href="https://hackclub.com/philanthropy/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-bold text-base sm:text-xl text-hackclub-dark transition-colors hover:text-hackclub-red"
               >
                 Donate

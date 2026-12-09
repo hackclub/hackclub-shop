@@ -9,60 +9,63 @@ import VideoCollage from "./components/VideoCollage";
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
-    q: "Where does my money go?",
-    a: (
-      <>
-        Straight to teenagers at Hack Club. That looks like a laptop for a
-        kid who needs one, travel to a first hackathon, or a gap year spent
-        building something real. At checkout you can tell us what
-        matters most to you, and we&apos;ll put every dollar where it helps
-        teens most. You&apos;re not buying a mug; you&apos;re backing a kid who
-        makes.
-      </>
-    ),
-  },
-  {
-    q: "Why does a mug cost $100?",
-    a: (
-      <>
-        It doesn&apos;t. The mug is free. The $100 is a donation to Hack Club,
-        and the mug is how we say thank you. That&apos;s why a donation here
-        does something an $18 mug never could: it puts real money behind a
-        teenager&apos;s next project.
-      </>
-    ),
-  },
-  {
     q: "What is Hack Club?",
     a: (
       <>
-        Hack Club is a global nonprofit network of high schoolers who code,
-        build, and ship real projects together at hackathons, in clubs, and
-        online. It&apos;s where curious teenagers go to become makers.
+        Hack Club is a 501(c)(3) non-profit and the largest teen maker
+        community. It was founded in 2014 with a mission to foster a
+        generation of technologists, builders, founders, and engineers.
+        We&apos;re a charity and 100% free to teenagers.
       </>
     ),
   },
   {
-    q: "Is my donation tax-deductible?",
+    q: "Where does my money go?",
     a: (
       <>
-        Yes. Hack Club is a registered 501(c)(3) nonprofit (EIN 81-2908499),
-        and the portion of your donation above the fair market value of your
-        thank-you gift is tax-deductible. Your emailed receipt doubles as the
-        IRS acknowledgment, with the exact numbers on it. Many employers also
-        match charitable donations, so it&apos;s worth a quick search of your
-        company&apos;s matching portal.
+        All our profit made from this Shop goes to teenagers directly. We
+        support teens in building projects they are proud of. We incentivize
+        them with prizes like 3D printers and iPads or fully funded travel to
+        our hackathons. It also supports our full-time teen engineers working
+        at Hack Club HQ for a year to organize all the programs we run!
       </>
     ),
   },
   {
-    q: "What will I receive?",
+    q: "Do you ship globally?",
     a: (
       <>
-        Real merch as our thanks: apparel and goods designed for the people who
-        love a Hack Clubber, all the way up to the Hack Club vest. Everything
-        ships to your door with a confirmation email and tracking when
-        it&apos;s on the way.
+        Not yet! Pre-orders are open to US addresses only for now. We&apos;re
+        working on adding international shipping soon.
+      </>
+    ),
+  },
+  {
+    q: "When will my orders ship?",
+    a: (
+      <>
+        Pre-orders start shipping on January 10, so they won&apos;t arrive
+        before the holidays. Once your order ships, you&apos;ll get an email
+        with tracking, and delivery usually takes 5–7 business days within
+        the US.
+      </>
+    ),
+  },
+  {
+    q: "Is my purchase tax-deductible?",
+    a: (
+      <>
+        No. Shop purchases aren&apos;t tax-deductible, but you can make a
+        tax-deductible gift to Hack Club{" "}
+        <a
+          href="https://hcb.hackclub.com/donations/start/hq"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-hackclub-red hover:text-hackclub-orange underline decoration-2 underline-offset-2 transition-colors"
+        >
+          here
+        </a>
+        .
       </>
     ),
   },
@@ -124,21 +127,17 @@ const MainPage = () => {
             ))}
           </div>
         </div>
-        <WaveDivider color="#f9fafc" />
+        <WaveDivider color="#fbf7f0" />
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="bg-hackclub-smoke pt-16 sm:pt-20 pb-24 scroll-mt-16">
+      <section id="faq" className="bg-hackclub-cream pt-16 sm:pt-20 pb-24 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-sans font-black text-hackclub-dark text-center leading-[1.05]"
               style={{ fontSize: "clamp(32px, 5.5vw, 52px)", letterSpacing: "-0.02em" }}>
-            Questions parents ask
+            Frequently Asked Questions
           </h2>
-          <p className="text-lg text-hackclub-slate text-center mt-4 mb-12 max-w-xl mx-auto">
-            The honest answers, up front. Still unsure? We&apos;re a real team and
-            we read every email.
-          </p>
-          <div className="space-y-4">
+          <div className="space-y-4 mt-12">
             {FAQ.map((item) => (
               <details
                 key={item.q}
@@ -155,7 +154,7 @@ const MainPage = () => {
             ))}
           </div>
           <p className="text-center text-hackclub-slate mt-10">
-            Still have a question?{" "}
+            Still have a question? Email us at{" "}
             <a href="mailto:shop@hackclub.com" className="font-bold text-hackclub-red hover:text-hackclub-orange underline decoration-2 underline-offset-2 transition-colors">
               shop@hackclub.com
             </a>
